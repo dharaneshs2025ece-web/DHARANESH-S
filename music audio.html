@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicWave - Online Radio Player</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .animate-glow {
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #a855f7, 0 0 20px #6366f1; }
+      to { text-shadow: 0 0 20px #c084fc, 0 0 40px #818cf8; }
+    }
+    .equalizer div {
+      width: 6px;
+      height: 8px;
+      background-color: #a78bfa;
+      margin: 0 2px;
+      animation: bounce 1s infinite ease-in-out;
+    }
+    .equalizer div:nth-child(2) { animation-delay: 0.2s; }
+    .equalizer div:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 100% { height: 8px; opacity: 0.4; }
+      50% { height: 25px; opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-r from-gray-900 via-purple-900 to-indigo-900 text-white min-h-screen flex flex-col items-center justify-center font-sans">
+
+  <h1 class="text-5xl font-extrabold mb-8 animate-glow text-center">🎵 MusicWave</h1>
+  <p class="text-gray-300 mb-10 text-center text-lg">Your Online Radio Player</p>
+
+  <div id="player" class="bg-gray-800 bg-opacity-70 backdrop-blur-md p-8 rounded-3xl shadow-2xl w-96 text-center border border-purple-600">
+    <div class="flex justify-center mb-4">
+      <div class="equalizer flex items-end h-8">
+        <div></div><div></div><div></div>
+      </div>
+    </div>
+
+    <h2 id="nowPlaying" class="text-xl font-semibold mb-6 text-purple-300">No Station Playing</h2>
+
+    <audio id="audioPlayer" class="hidden" controls></audio>
+
+    <div class="space-y-4">
+      <button onclick="playStation('https://stream-uk1.radioparadise.com/aac-320', 'Radio Paradise 🎧')"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-indigo-500 hover:to-purple-500 transition-all font-medium shadow-lg">
+        ▶ Radio Paradise
+      </button>
+
+      <button onclick="playStation('https://stream.live.vc.bbcmedia.co.uk/bbc_radio_one', 'BBC Radio 1 🎶')"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-red-500 hover:from-red-500 hover:to-pink-500 transition-all font-medium shadow-lg">
+        ▶ BBC Radio 1
+      </button>
+
+      <button onclick="playStation('https://stream.radioparadise.com/mellow-320', 'Mellow Paradise 🌙')"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-500 hover:from-emerald-500 hover:to-green-500 transition-all font-medium shadow-lg">
+        ▶ Mellow Paradise
+      </button>
+
+      <button onclick="togglePlayPause()"
+        class="w-full py-3 mt-4 rounded-xl bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-600 transition-all font-semibold shadow-md">
+        ⏯ Play / Pause
+      </button>
+    </div>
+  </div>
+
+  <footer class="mt-10 text-sm text-gray-400">Made with ❤️ by MusicWave | Powered by TailwindCSS & JS</footer>
+
+  <script>
+    const audio = document.getElementById('audioPlayer');
+    const nowPlaying = document.getElementById('nowPlaying');
+    let currentStation = '';
+
+    function playStation(url, name) {
+      if (currentStation === url && !audio.paused) {
+        audio.pause();
+        nowPlaying.textContent = '⏸️ Paused: ' + name;
+      } else {
+        audio.src = url;
+        audio.play();
+        currentStation = url;
+        nowPlaying.textContent = '🎧 Now Playing: ' + name;
+      }
+    }
+
+    function togglePlayPause() {
+      if (!audio.src) {
+        nowPlaying.textContent = '⚠️ Please select a station first.';
+        return;
+      }
+      if (audio.paused) {
+        audio.play();
+        nowPlaying.textContent = '🎶 Resumed: ' + currentStation;
+      } else {
+        audio.pause();
+        nowPlaying.textContent = '⏸️ Paused';
+      }
+    }
+  </script>
+
+</body>
+</html>
